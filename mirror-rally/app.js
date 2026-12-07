@@ -26,6 +26,13 @@ const ctx = canvas.getContext("2d");
 let W = 0;
 let H = 0;
 
+const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+function setDice(n) {
+  const on = PIPS[n] || [];
+  $("dice").innerHTML = Array.from({ length: 9 }, (_, i) => `<i class="${on.includes(i) ? "on" : ""}"></i>`).join("");
+  $("dice").setAttribute("aria-label", "dice " + n);
+}
+
 function resize() {
   const box = canvas.parentElement.getBoundingClientRect();
   const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -52,51 +59,83 @@ const SPACE_STYLE = {
   bowser: { fill: "#3a1f22", ring: "#d45a6a", label: "✖" },
 };
 
-function draw() {
+function draw(now = 0) {
   if (!W) resize();
   ctx.clearRect(0, 0, W, H);
 
-  // path
-  ctx.strokeStyle = "rgba(255,255,255,0.06)";
-  ctx.lineWidth = Math.max(10, Math.min(W, H) * 0.035);
-  ctx.lineJoin = "round";
-  ctx.beginPath();
-  g.spaces.forEach((sp, i) => {
-    const p = pos(sp);
-    i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
-  });
-  ctx.closePath();
-  ctx.stroke();
+  const min = Math.min(W, H);
+  const r = Math.max(10, min * 0.019);
 
-  const r = Math.max(9, Math.min(W, H) * 0.017);
+  // Road: a dark casing with a faint lit core, so the track reads as a path.
+  const road = (width, colour) => {
+    ctx.beginPath();
+    g.spaces.forEach((sp, i) => {
+      const p = pos(sp);
+      if (i === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    });
+    ctx.closePath();
+    ctx.lineWidth = width;
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = colour;
+    ctx.stroke();
+  };
+  road(min * 0.085, "rgba(0,0,0,0.55)");
+  road(min * 0.060, "rgba(255,255,255,0.045)");
+
+  // The board's identity sits on the board, not only in the header.
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "rgba(255,255,255,0.045)";
+  ctx.font = `700 ${Math.round(min * 0.07)}px ui-monospace, monospace`;
+  ctx.fillText(CONFIG.name.split(" ")[0], W / 2, H / 2 - min * 0.022);
+  ctx.fillStyle = "rgba(255,255,255,0.17)";
+  ctx.font = `600 ${Math.round(min * 0.016)}px ui-monospace, monospace`;
+  ctx.fillText(CONFIG.boardName.toUpperCase(), W / 2, H / 2 + min * 0.026);
+
+  // Spaces
   g.spaces.forEach((sp, i) => {
     const p = pos(sp);
     const st = SPACE_STYLE[sp.type] || SPACE_STYLE.blue;
+    const star = st.label === "★";
+    const pulse = star ? 1 + 0.07 * Math.sin(now / 380) : 1;
+    const hovered = i === hoverSpace;
+    const rr = r * (hovered ? 1.18 : 1) * pulse;
+
     ctx.beginPath();
-    ctx.arc(p.x, p.y, i === hoverSpace ? r * 1.25 : r, 0, TAU);
-    ctx.fillStyle = st.fill;
+    ctx.arc(p.x, p.y + 2.5, rr, 0, TAU);
+    ctx.fillStyle = "rgba(0,0,0,0.5)";
     ctx.fill();
+
+    const grd = ctx.createRadialGradient(p.x - rr * 0.35, p.y - rr * 0.45, rr * 0.15, p.x, p.y, rr * 1.15);
+    grd.addColorStop(0, st.fill);
+    grd.addColorStop(1, "#0b110e");
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, rr, 0, TAU);
+    ctx.fillStyle = grd;
+    ctx.fill();
+    ctx.lineWidth = hovered ? 3 : 2;
     ctx.strokeStyle = st.ring;
-    ctx.lineWidth = 2;
     ctx.stroke();
+
     if (st.label) {
       ctx.fillStyle = st.ring;
-      ctx.font = `700 ${Math.round(r * 1.1)}px ui-monospace, monospace`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
+      ctx.font = `700 ${Math.round(rr * 1.02)}px ui-monospace, monospace`;
       ctx.fillText(st.label, p.x, p.y + 1);
     }
   });
 
-  // tokens (with a small offset when players share a space)
+  // Tokens: shadow, pawn body, highlight, halo for whoever is to move.
   const counts = {};
-  for (const p of g.players) counts[p.pos] = (counts[p.pos] || 0) + 1;
   const seen = {};
+  for (const p of g.players) counts[p.pos] = (counts[p.pos] || 0) + 1;
+  const activeId = g.over ? null : g.players[g.turn]?.id;
+
   for (const p of g.players) {
     let base = pos(g.spaces[p.pos]);
     if (anim && anim.id === p.id) {
       const span = 95 * anim.steps + 1;
-      const travelled = Math.min(1, (performance.now() - anim.t0) / span) * anim.steps;
+      const travelled = Math.min(1, (now - anim.t0) / span) * anim.steps;
       const i0 = (anim.from + Math.floor(travelled)) % g.spaces.length;
       const i1 = (anim.from + Math.min(anim.steps, Math.floor(travelled) + 1)) % g.spaces.length;
       const frac = travelled - Math.floor(travelled);
@@ -104,19 +143,42 @@ function draw() {
       const b = pos(g.spaces[i1]);
       base = { x: a.x + (b.x - a.x) * frac, y: a.y + (b.y - a.y) * frac };
     }
+
     const k = seen[p.pos] || 0;
     seen[p.pos] = k + 1;
     const n = counts[p.pos];
-    const off = n > 1 ? (k - (n - 1) / 2) * r * 0.85 : 0;
+    const off = n > 1 ? (k - (n - 1) / 2) * r * 0.9 : 0;
+    const bob = Math.sin(now / 430 + k) * r * 0.06;
+    const x = base.x + off;
+    const y = base.y - r * 1.15 + bob;
+
     ctx.beginPath();
-    ctx.arc(base.x + off, base.y - r * 1.05, r * 0.62, 0, TAU);    ctx.fillStyle = p.color;
+    ctx.ellipse(x, base.y + r * 0.15, r * 0.5, r * 0.17, 0, 0, TAU);
+    ctx.fillStyle = "rgba(0,0,0,0.45)";
     ctx.fill();
-    if (p.id === g.players[g.turn]?.id && !g.over) {
-      ctx.strokeStyle = "#fff";
+
+    if (p.id === activeId) {
+      ctx.beginPath();
+      ctx.arc(x, y, r * 0.95 + Math.sin(now / 500) * 2, 0, TAU);
+      ctx.strokeStyle = "rgba(255,255,255,0.45)";
       ctx.lineWidth = 2;
       ctx.stroke();
     }
+
+    ctx.beginPath();
+    ctx.arc(x, y, r * 0.62, 0, TAU);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = "rgba(0,0,0,0.55)";
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(x - r * 0.19, y - r * 0.21, r * 0.19, 0, TAU);
+    ctx.fillStyle = "rgba(255,255,255,0.32)";
+    ctx.fill();
   }
+
   requestAnimationFrame(draw);
 }
 
@@ -180,7 +242,7 @@ async function doRoll() {
   $("roll").disabled = true;
 
   const r = rollDie(g);
-  $("dice").textContent = r;
+  setDice(r);
   $("dice").classList.add("roll");
   await sleep(320);
   $("dice").classList.remove("roll");
@@ -385,6 +447,7 @@ canvas.addEventListener("pointermove", (ev) => {
 });
 
 resize();
+setDice(0);
 renderHud();
 requestAnimationFrame(draw);
 if (!g.players[0].human) $("roll").disabled = true;

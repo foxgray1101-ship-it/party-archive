@@ -38,6 +38,9 @@ body {
   font: 700 19px/1 var(--mono); color: var(--accent-2); transition: transform 0.12s;
 }
 .dice.roll { transform: rotate(-12deg) scale(1.15); }
+.dice { grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 2px; padding: 7px; }
+.dice i { display: block; width: 6px; height: 6px; border-radius: 50%; background: transparent; }
+.dice i.on { background: var(--accent-2); box-shadow: 0 0 7px var(--accent-2); }
 
 main {
   flex: 1; display: grid; grid-template-columns: 1fr 268px; gap: 14px;
@@ -62,6 +65,8 @@ aside { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
 .star { color: #f2c14e; }
 .coin { color: var(--accent); }
 .pitems { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.legend { font: 10px/1.6 var(--mono); color: var(--muted); margin: 2px 0 0; letter-spacing: 0.04em; }
+@media (prefers-reduced-motion: reduce) { .dice { transition: none; } }
 
 aside h2 {
   margin: 8px 0 0; font: 10px/1.4 var(--mono); letter-spacing: 0.16em;
