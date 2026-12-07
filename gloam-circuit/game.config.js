@@ -1,0 +1,43 @@
+/* GLOAM CIRCUIT — generated board config. */
+export default {
+  "slug": "gloam-circuit",
+  "name": "GLOAM CIRCUIT",
+  "tagline": "4 rivals · 10 rounds · 37 spaces",
+  "boardName": "Gloam Spiral",
+  "board": "spiral",
+  "spaces": 37,
+  "rounds": 10,
+  "seed": 1236847615,
+  "accent": "#d4a24e",
+  "accent2": "#7f9bd4",
+  "players": [
+    {
+      "name": "You",
+      "color": "#e7ece7",
+      "human": true,
+      "skill": 0.5
+    },
+    {
+      "name": "Bram",
+      "color": "#7f9bd4",
+      "skill": 0.42
+    },
+    {
+      "name": "Yara",
+      "color": "#d4a24e",
+      "skill": 0.55
+    },
+    {
+      "name": "Kade",
+      "color": "#b4563e",
+      "skill": 0.62
+    }
+  ],
+  "minigames": [
+    "whack",
+    "catcher",
+    "precision",
+    "mash",
+    "timing"
+  ]
+};

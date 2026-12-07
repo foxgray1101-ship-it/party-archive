@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PARTY ARCHIVE — 100 four-player board games</title>
+<meta name="description" content="One hundred original four-player board games: coins, stars, shops and a minigame every round." />
+<style>
+  :root { --bg:#0c110f; --card:#151d19; --line:#26332c; --ink:#e7ece7; --muted:#86958c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(circle at 50% 0%,#16211c,#0b100e 70%); color:var(--ink);
+         font:15px/1.5 "Segoe UI",Inter,system-ui,sans-serif; padding:28px 22px 60px; }
+  header { max-width:1180px; margin:0 auto 22px; }
+  h1 { margin:0; font-size:24px; letter-spacing:.16em; }
+  p { margin:6px 0 0; color:var(--muted); max-width:70ch; }
+  input { margin-top:16px; width:min(420px,100%); padding:10px 12px; border-radius:8px;
+          border:1px solid var(--line); background:var(--card); color:var(--ink); font:inherit; }
+  .grid { max-width:1180px; margin:0 auto; display:grid; gap:10px;
+          grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); }
+  .card { display:flex; flex-direction:column; gap:4px; padding:12px 14px; text-decoration:none;
+          color:var(--ink); background:var(--card); border:1px solid var(--line);
+          border-left:4px solid var(--a); border-radius:10px; }
+  .card:hover { border-color:var(--b); transform:translateY(-1px); }
+  .name { font-weight:700; letter-spacing:.08em; color:var(--b); }
+  .meta { font-size:11px; color:var(--muted); font-family:ui-monospace,monospace; }
+  .mini { font-size:11px; color:var(--a); }
+  footer { max-width:1180px; margin:28px auto 0; font-size:11px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>PARTY ARCHIVE</h1>
+  <p>100 original four-player board games. Coins, stars, shops, and a minigame every
+     round. Each game is self-contained in its own folder — same engine, different board topology,
+     length, economy timing and minigame rotation.</p>
+  <input id="q" placeholder="Filter by name or board…" />
+</header>
+<div class="grid" id="grid"><a class="card" href="./amber-circuit/" style="--a:#b4563e;--b:#e8c547">
+  <span class="name">AMBER CIRCUIT</span>
+  <span class="meta">Amber Hourglass · 43 spaces · 12 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./amber-gala/" style="--a:#c96a8a;--b:#f2a53d">
+  <span class="name">AMBER GALA</span>
+  <span class="meta">Amber Hourglass · 37 spaces · 12 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./amber-parade/" style="--a:#c96a8a;--b:#f2a53d">
+  <span class="name">AMBER PARADE</span>
+  <span class="meta">Amber Hourglass · 46 spaces · 12 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./amber-party/" style="--a:#d4763e;--b:#e8c547">
+  <span class="name">AMBER PARTY</span>
+  <span class="meta">Amber Hourglass · 49 spaces · 12 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./amber-rally/" style="--a:#d4763e;--b:#e8c547">
+  <span class="name">AMBER RALLY</span>
+  <span class="meta">Amber Hourglass · 40 spaces · 12 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./ashen-circuit/" style="--a:#e8c547;--b:#4ec9a0">
+  <span class="name">ASHEN CIRCUIT</span>
+  <span class="meta">Ashen Loop · 49 spaces · 8 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./ashen-gala/" style="--a:#6fc98c;--b:#c96a8a">
+  <span class="name">ASHEN GALA</span>
+  <span class="meta">Ashen Loop · 43 spaces · 8 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./ashen-parade/" style="--a:#6fc98c;--b:#c96a8a">
+  <span class="name">ASHEN PARADE</span>
+  <span class="meta">Ashen Loop · 52 spaces · 8 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./ashen-party/" style="--a:#4ec9a0;--b:#f2a53d">
+  <span class="name">ASHEN PARTY</span>
+  <span class="meta">Ashen Loop · 34 spaces · 8 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./ashen-rally/" style="--a:#4ec9a0;--b:#f2a53d">
+  <span class="name">ASHEN RALLY</span>
+  <span class="meta">Ashen Loop · 46 spaces · 8 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./bristle-circuit/" style="--a:#6fc98c;--b:#c96a8a">
+  <span class="name">BRISTLE CIRCUIT</span>
+  <span class="meta">Bristle Loop · 34 spaces · 9 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./bristle-gala/" style="--a:#4ec9a0;--b:#f2a53d">
+  <span class="name">BRISTLE GALA</span>
+  <span class="meta">Bristle Loop · 49 spaces · 9 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./bristle-parade/" style="--a:#4ec9a0;--b:#f2a53d">
+  <span class="name">BRISTLE PARADE</span>
+  <span class="meta">Bristle Loop · 37 spaces · 9 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./bristle-party/" style="--a:#e8c547;--b:#4ec9a0">
+  <span class="name">BRISTLE PARTY</span>
+  <span class="meta">Bristle Loop · 40 spaces · 9 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./bristle-rally/" style="--a:#e8c547;--b:#4ec9a0">
+  <span class="name">BRISTLE RALLY</span>
+  <span class="meta">Bristle Loop · 52 spaces · 9 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./candle-circuit/" style="--a:#4e9fc9;--b:#e8c547">
+  <span class="name">CANDLE CIRCUIT</span>
+  <span class="meta">Candle Cross · 40 spaces · 11 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./candle-gala/" style="--a:#7f9bd4;--b:#4ec9a0">
+  <span class="name">CANDLE GALA</span>
+  <span class="meta">Candle Cross · 34 spaces · 11 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./candle-parade/" style="--a:#7f9bd4;--b:#4ec9a0">
+  <span class="name">CANDLE PARADE</span>
+  <span class="meta">Candle Cross · 43 spaces · 11 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./candle-party/" style="--a:#a48ad4;--b:#4ec9a0">
+  <span class="name">CANDLE PARTY</span>
+  <span class="meta">Candle Cross · 46 spaces · 11 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./candle-rally/" style="--a:#a48ad4;--b:#4ec9a0">
+  <span class="name">CANDLE RALLY</span>
+  <span class="meta">Candle Cross · 37 spaces · 11 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./cinder-circuit/" style="--a:#4e9fc9;--b:#e8c547">
+  <span class="name">CINDER CIRCUIT</span>
+  <span class="meta">Cinder Cross · 46 spaces · 9 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./cinder-gala/" style="--a:#7f9bd4;--b:#4ec9a0">
+  <span class="name">CINDER GALA</span>
+  <span class="meta">Cinder Cross · 40 spaces · 9 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./cinder-parade/" style="--a:#7f9bd4;--b:#4ec9a0">
+  <span class="name">CINDER PARADE</span>
+  <span class="meta">Cinder Cross · 49 spaces · 9 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./cinder-party/" style="--a:#a48ad4;--b:#4ec9a0">
+  <span class="name">CINDER PARTY</span>
+  <span class="meta">Cinder Cross · 52 spaces · 9 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./cinder-rally/" style="--a:#a48ad4;--b:#4ec9a0">
+  <span class="name">CINDER RALLY</span>
+  <span class="meta">Cinder Cross · 43 spaces · 9 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./ember-circuit/" style="--a:#5ab7c9;--b:#e8734a">
+  <span class="name">EMBER CIRCUIT</span>
+  <span class="meta">Ember Spiral · 52 spaces · 9 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./ember-gala/" style="--a:#d4a24e;--b:#7f9bd4">
+  <span class="name">EMBER GALA</span>
+  <span class="meta">Ember Spiral · 46 spaces · 9 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./ember-parade/" style="--a:#d4a24e;--b:#7f9bd4">
+  <span class="name">EMBER PARADE</span>
+  <span class="meta">Ember Spiral · 34 spaces · 9 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./ember-party/" style="--a:#e8734a;--b:#f2c14e">
+  <span class="name">EMBER PARTY</span>
+  <span class="meta">Ember Spiral · 37 spaces · 9 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./ember-rally/" style="--a:#e8734a;--b:#f2c14e">
+  <span class="name">EMBER RALLY</span>
+  <span class="meta">Ember Spiral · 49 spaces · 9 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./gilded-circuit/" style="--a:#e8c547;--b:#4ec9a0">
+  <span class="name">GILDED CIRCUIT</span>
+  <span class="meta">Gilded Loop · 43 spaces · 10 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./gilded-gala/" style="--a:#6fc98c;--b:#c96a8a">
+  <span class="name">GILDED GALA</span>
+  <span class="meta">Gilded Loop · 37 spaces · 10 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./gilded-parade/" style="--a:#6fc98c;--b:#c96a8a">
+  <span class="name">GILDED PARADE</span>
+  <span class="meta">Gilded Loop · 46 spaces · 10 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./gilded-party/" style="--a:#4ec9a0;--b:#f2a53d">
+  <span class="name">GILDED PARTY</span>
+  <span class="meta">Gilded Loop · 49 spaces · 10 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./gilded-rally/" style="--a:#4ec9a0;--b:#f2a53d">
+  <span class="name">GILDED RALLY</span>
+  <span class="meta">Gilded Loop · 40 spaces · 10 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./gloam-circuit/" style="--a:#d4a24e;--b:#7f9bd4">
+  <span class="name">GLOAM CIRCUIT</span>
+  <span class="meta">Gloam Spiral · 37 spaces · 10 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./gloam-gala/" style="--a:#e8734a;--b:#f2c14e">
+  <span class="name">GLOAM GALA</span>
+  <span class="meta">Gloam Spiral · 52 spaces · 10 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./gloam-parade/" style="--a:#e8734a;--b:#f2c14e">
+  <span class="name">GLOAM PARADE</span>
+  <span class="meta">Gloam Spiral · 40 spaces · 10 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./gloam-party/" style="--a:#5ab7c9;--b:#e8734a">
+  <span class="name">GLOAM PARTY</span>
+  <span class="meta">Gloam Spiral · 43 spaces · 10 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./gloam-rally/" style="--a:#5ab7c9;--b:#e8734a">
+  <span class="name">GLOAM RALLY</span>
+  <span class="meta">Gloam Spiral · 34 spaces · 10 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./hollow-circuit/" style="--a:#b4563e;--b:#e8c547">
+  <span class="name">HOLLOW CIRCUIT</span>
+  <span class="meta">Hollow Hourglass · 49 spaces · 10 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./hollow-gala/" style="--a:#c96a8a;--b:#f2a53d">
+  <span class="name">HOLLOW GALA</span>
+  <span class="meta">Hollow Hourglass · 43 spaces · 10 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./hollow-parade/" style="--a:#c96a8a;--b:#f2a53d">
+  <span class="name">HOLLOW PARADE</span>
+  <span class="meta">Hollow Hourglass · 52 spaces · 10 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./hollow-party/" style="--a:#d4763e;--b:#e8c547">
+  <span class="name">HOLLOW PARTY</span>
+  <span class="meta">Hollow Hourglass · 34 spaces · 10 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./hollow-rally/" style="--a:#d4763e;--b:#e8c547">
+  <span class="name">HOLLOW RALLY</span>
+  <span class="meta">Hollow Hourglass · 46 spaces · 10 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./lantern-circuit/" style="--a:#e8734a;--b:#f2c14e">
+  <span class="name">LANTERN CIRCUIT</span>
+  <span class="meta">Lantern Spiral · 34 spaces · 12 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./lantern-gala/" style="--a:#5ab7c9;--b:#e8734a">
+  <span class="name">LANTERN GALA</span>
+  <span class="meta">Lantern Spiral · 49 spaces · 12 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./lantern-parade/" style="--a:#5ab7c9;--b:#e8734a">
+  <span class="name">LANTERN PARADE</span>
+  <span class="meta">Lantern Spiral · 37 spaces · 12 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./lantern-party/" style="--a:#d4a24e;--b:#7f9bd4">
+  <span class="name">LANTERN PARTY</span>
+  <span class="meta">Lantern Spiral · 40 spaces · 12 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./lantern-rally/" style="--a:#d4a24e;--b:#7f9bd4">
+  <span class="name">LANTERN RALLY</span>
+  <span class="meta">Lantern Spiral · 52 spaces · 12 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./mirror-circuit/" style="--a:#4ec9a0;--b:#f2a53d">
+  <span class="name">MIRROR CIRCUIT</span>
+  <span class="meta">Mirror Loop · 52 spaces · 11 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./mirror-gala/" style="--a:#e8c547;--b:#4ec9a0">
+  <span class="name">MIRROR GALA</span>
+  <span class="meta">Mirror Loop · 46 spaces · 11 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./mirror-parade/" style="--a:#e8c547;--b:#4ec9a0">
+  <span class="name">MIRROR PARADE</span>
+  <span class="meta">Mirror Loop · 34 spaces · 11 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./mirror-party/" style="--a:#6fc98c;--b:#c96a8a">
+  <span class="name">MIRROR PARTY</span>
+  <span class="meta">Mirror Loop · 37 spaces · 11 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./mirror-rally/" style="--a:#6fc98c;--b:#c96a8a">
+  <span class="name">MIRROR RALLY</span>
+  <span class="meta">Mirror Loop · 49 spaces · 11 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./mycelial-circuit/" style="--a:#a48ad4;--b:#4ec9a0">
+  <span class="name">MYCELIAL CIRCUIT</span>
+  <span class="meta">Mycelial Cross · 49 spaces · 12 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./mycelial-gala/" style="--a:#4e9fc9;--b:#e8c547">
+  <span class="name">MYCELIAL GALA</span>
+  <span class="meta">Mycelial Cross · 43 spaces · 12 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./mycelial-parade/" style="--a:#4e9fc9;--b:#e8c547">
+  <span class="name">MYCELIAL PARADE</span>
+  <span class="meta">Mycelial Cross · 52 spaces · 12 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./mycelial-party/" style="--a:#7f9bd4;--b:#4ec9a0">
+  <span class="name">MYCELIAL PARTY</span>
+  <span class="meta">Mycelial Cross · 34 spaces · 12 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./mycelial-rally/" style="--a:#7f9bd4;--b:#4ec9a0">
+  <span class="name">MYCELIAL RALLY</span>
+  <span class="meta">Mycelial Cross · 46 spaces · 12 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./quiet-circuit/" style="--a:#d4763e;--b:#e8c547">
+  <span class="name">QUIET CIRCUIT</span>
+  <span class="meta">Quiet Hourglass · 52 spaces · 8 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./quiet-gala/" style="--a:#b4563e;--b:#e8c547">
+  <span class="name">QUIET GALA</span>
+  <span class="meta">Quiet Hourglass · 46 spaces · 8 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./quiet-parade/" style="--a:#b4563e;--b:#e8c547">
+  <span class="name">QUIET PARADE</span>
+  <span class="meta">Quiet Hourglass · 34 spaces · 8 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./quiet-party/" style="--a:#c96a8a;--b:#f2a53d">
+  <span class="name">QUIET PARTY</span>
+  <span class="meta">Quiet Hourglass · 37 spaces · 8 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./quiet-rally/" style="--a:#c96a8a;--b:#f2a53d">
+  <span class="name">QUIET RALLY</span>
+  <span class="meta">Quiet Hourglass · 49 spaces · 8 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./sable-circuit/" style="--a:#6fc98c;--b:#c96a8a">
+  <span class="name">SABLE CIRCUIT</span>
+  <span class="meta">Sable Loop · 40 spaces · 12 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./sable-gala/" style="--a:#4ec9a0;--b:#f2a53d">
+  <span class="name">SABLE GALA</span>
+  <span class="meta">Sable Loop · 34 spaces · 12 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./sable-parade/" style="--a:#4ec9a0;--b:#f2a53d">
+  <span class="name">SABLE PARADE</span>
+  <span class="meta">Sable Loop · 43 spaces · 12 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./sable-party/" style="--a:#e8c547;--b:#4ec9a0">
+  <span class="name">SABLE PARTY</span>
+  <span class="meta">Sable Loop · 46 spaces · 12 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./sable-rally/" style="--a:#e8c547;--b:#4ec9a0">
+  <span class="name">SABLE RALLY</span>
+  <span class="meta">Sable Loop · 37 spaces · 12 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./saltfen-circuit/" style="--a:#5ab7c9;--b:#e8734a">
+  <span class="name">SALTFEN CIRCUIT</span>
+  <span class="meta">Saltfen Spiral · 46 spaces · 11 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./saltfen-gala/" style="--a:#d4a24e;--b:#7f9bd4">
+  <span class="name">SALTFEN GALA</span>
+  <span class="meta">Saltfen Spiral · 40 spaces · 11 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./saltfen-parade/" style="--a:#d4a24e;--b:#7f9bd4">
+  <span class="name">SALTFEN PARADE</span>
+  <span class="meta">Saltfen Spiral · 49 spaces · 11 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./saltfen-party/" style="--a:#e8734a;--b:#f2c14e">
+  <span class="name">SALTFEN PARTY</span>
+  <span class="meta">Saltfen Spiral · 52 spaces · 11 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./saltfen-rally/" style="--a:#e8734a;--b:#f2c14e">
+  <span class="name">SALTFEN RALLY</span>
+  <span class="meta">Saltfen Spiral · 43 spaces · 11 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./spore-circuit/" style="--a:#a48ad4;--b:#4ec9a0">
+  <span class="name">SPORE CIRCUIT</span>
+  <span class="meta">Spore Cross · 34 spaces · 10 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./spore-gala/" style="--a:#4e9fc9;--b:#e8c547">
+  <span class="name">SPORE GALA</span>
+  <span class="meta">Spore Cross · 49 spaces · 10 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./spore-parade/" style="--a:#4e9fc9;--b:#e8c547">
+  <span class="name">SPORE PARADE</span>
+  <span class="meta">Spore Cross · 37 spaces · 10 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./spore-party/" style="--a:#7f9bd4;--b:#4ec9a0">
+  <span class="name">SPORE PARTY</span>
+  <span class="meta">Spore Cross · 40 spaces · 10 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./spore-rally/" style="--a:#7f9bd4;--b:#4ec9a0">
+  <span class="name">SPORE RALLY</span>
+  <span class="meta">Spore Cross · 52 spaces · 10 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./tallow-circuit/" style="--a:#7f9bd4;--b:#4ec9a0">
+  <span class="name">TALLOW CIRCUIT</span>
+  <span class="meta">Tallow Cross · 37 spaces · 8 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./tallow-gala/" style="--a:#a48ad4;--b:#4ec9a0">
+  <span class="name">TALLOW GALA</span>
+  <span class="meta">Tallow Cross · 52 spaces · 8 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./tallow-parade/" style="--a:#a48ad4;--b:#4ec9a0">
+  <span class="name">TALLOW PARADE</span>
+  <span class="meta">Tallow Cross · 40 spaces · 8 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./tallow-party/" style="--a:#4e9fc9;--b:#e8c547">
+  <span class="name">TALLOW PARTY</span>
+  <span class="meta">Tallow Cross · 43 spaces · 8 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./tallow-rally/" style="--a:#4e9fc9;--b:#e8c547">
+  <span class="name">TALLOW RALLY</span>
+  <span class="meta">Tallow Cross · 34 spaces · 8 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./thorn-circuit/" style="--a:#c96a8a;--b:#f2a53d">
+  <span class="name">THORN CIRCUIT</span>
+  <span class="meta">Thorn Hourglass · 40 spaces · 9 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./thorn-gala/" style="--a:#d4763e;--b:#e8c547">
+  <span class="name">THORN GALA</span>
+  <span class="meta">Thorn Hourglass · 34 spaces · 9 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./thorn-parade/" style="--a:#d4763e;--b:#e8c547">
+  <span class="name">THORN PARADE</span>
+  <span class="meta">Thorn Hourglass · 43 spaces · 9 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./thorn-party/" style="--a:#b4563e;--b:#e8c547">
+  <span class="name">THORN PARTY</span>
+  <span class="meta">Thorn Hourglass · 46 spaces · 9 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./thorn-rally/" style="--a:#b4563e;--b:#e8c547">
+  <span class="name">THORN RALLY</span>
+  <span class="meta">Thorn Hourglass · 37 spaces · 9 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./tidal-circuit/" style="--a:#d4763e;--b:#e8c547">
+  <span class="name">TIDAL CIRCUIT</span>
+  <span class="meta">Tidal Hourglass · 37 spaces · 11 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./tidal-gala/" style="--a:#b4563e;--b:#e8c547">
+  <span class="name">TIDAL GALA</span>
+  <span class="meta">Tidal Hourglass · 52 spaces · 11 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./tidal-parade/" style="--a:#b4563e;--b:#e8c547">
+  <span class="name">TIDAL PARADE</span>
+  <span class="meta">Tidal Hourglass · 40 spaces · 11 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./tidal-party/" style="--a:#c96a8a;--b:#f2a53d">
+  <span class="name">TIDAL PARTY</span>
+  <span class="meta">Tidal Hourglass · 43 spaces · 11 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./tidal-rally/" style="--a:#c96a8a;--b:#f2a53d">
+  <span class="name">TIDAL RALLY</span>
+  <span class="meta">Tidal Hourglass · 34 spaces · 11 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./vesper-circuit/" style="--a:#d4a24e;--b:#7f9bd4">
+  <span class="name">VESPER CIRCUIT</span>
+  <span class="meta">Vesper Spiral · 43 spaces · 8 rounds</span>
+  <span class="mini">5 minigames</span>
+</a>
+<a class="card" href="./vesper-gala/" style="--a:#e8734a;--b:#f2c14e">
+  <span class="name">VESPER GALA</span>
+  <span class="meta">Vesper Spiral · 37 spaces · 8 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./vesper-parade/" style="--a:#e8734a;--b:#f2c14e">
+  <span class="name">VESPER PARADE</span>
+  <span class="meta">Vesper Spiral · 46 spaces · 8 rounds</span>
+  <span class="mini">6 minigames</span>
+</a>
+<a class="card" href="./vesper-party/" style="--a:#5ab7c9;--b:#e8734a">
+  <span class="name">VESPER PARTY</span>
+  <span class="meta">Vesper Spiral · 49 spaces · 8 rounds</span>
+  <span class="mini">7 minigames</span>
+</a>
+<a class="card" href="./vesper-rally/" style="--a:#5ab7c9;--b:#e8734a">
+  <span class="name">VESPER RALLY</span>
+  <span class="meta">Vesper Spiral · 40 spaces · 8 rounds</span>
+  <span class="mini">7 minigames</span>
+</a></div>
+<footer>Original work. No assets, names or trademarks from any commercial party game. MIT © David Sitthideth</footer>
+<script>
+  const q = document.getElementById("q");
+  const cards = [...document.querySelectorAll(".card")];
+  q.addEventListener("input", () => {
+    const v = q.value.toLowerCase();
+    for (const c of cards) c.style.display = c.textContent.toLowerCase().includes(v) ? "" : "none";
+  });
+</script>
+</body>
+</html>
